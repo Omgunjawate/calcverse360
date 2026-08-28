@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Counter — Count Words, Characters & Reading Time | CalcVerse 360</title>
+  <meta name="description" content="Free online word counter. Count words, characters, sentences, paragraphs, and estimate reading time in real-time." />
+  <meta name="keywords" content="word counter, character counter, word count tool, online word counter, reading time calculator" />
+  <link rel="canonical" href="https://calcverse360.in/tools/word-counter.html" />
+  <link rel="stylesheet" href="../index.css" />
+  <!-- ▼ STEP 1: Uncomment & add your Publisher ID after AdSense approval ▼ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <style>
+    .textarea-wrap { position:relative; }
+    #textInput {
+      width:100%; min-height:300px; padding:20px; font-size:1rem;
+      border:2px solid var(--border); border-radius:var(--radius-md);
+      resize:vertical; outline:none; font-family:var(--font-main);
+      line-height:1.75; color:var(--text-primary); background:white;
+      transition:var(--transition-fast);
+    }
+    #textInput:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(79,70,229,0.1); }
+
+    .toolbar {
+      display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;
+    }
+    .tool-btn {
+      padding:7px 14px; border:1px solid var(--border); border-radius:var(--radius-sm);
+      background:white; font-size:0.8rem; font-weight:600; color:var(--text-secondary);
+      cursor:pointer; transition:var(--transition-fast);
+    }
+    .tool-btn:hover { border-color:var(--primary); color:var(--primary); }
+
+    .stats-big {
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:20px;
+    }
+    .stat-big {
+      background:white; border:1px solid var(--border); border-radius:var(--radius-md);
+      padding:20px; text-align:center; transition:var(--transition);
+    }
+    .stat-big:hover { box-shadow:var(--shadow-md); border-color:rgba(79,70,229,0.2); }
+    .stat-big .n  { font-size:2rem; font-weight:800; color:var(--primary); }
+    .stat-big .l  { font-size:0.78rem; color:var(--text-muted); font-weight:600; margin-top:2px; }
+
+    .stats-secondary { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
+    .stat-sm {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:12px 16px; background:var(--bg-alt); border-radius:var(--radius-md);
+      border:1px solid var(--border); font-size:0.875rem;
+    }
+    .stat-sm .val { font-weight:700; color:var(--primary); }
+
+    .keyword-list {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;
+    }
+    .keyword-chip {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:4px 12px; background:rgba(79,70,229,0.08);
+      border-radius:var(--radius-full); font-size:0.78rem;
+      color:var(--primary); font-weight:600;
+    }
+    .keyword-chip .count {
+      background:var(--primary); color:white;
+      border-radius:var(--radius-full); padding:0px 6px; font-size:0.7rem;
+    }
+
+    .char-limit-bar { margin-top:12px; }
+    .char-limit-bar label { font-size:0.82rem; font-weight:600; color:var(--text-secondary); }
+    .char-limit-bar input { width:100px; margin-left:8px; padding:4px 8px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.82rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent)">360</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#tools" class="active">Tools</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="tool-page">
+  <div class="tool-container" style="max-width:1000px;">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span>›</span>
+      <a href="../index.html#tools">Tools</a><span>›</span>
+      <span>Word Counter</span>
+    </div>
+
+    <div class="ad-zone ad-banner" style="margin-bottom:24px;">Advertisement — Google AdSense (728×90)</div>
+
+    <div class="tool-header">
+      <div class="tool-badge">📝 Writing Tool</div>
+      <h1>Word & Character Counter</h1>
+      <p style="color:var(--text-secondary);max-width:500px;margin:8px auto 0;">Count words, characters, sentences and estimate reading time as you type.</p>
+    </div>
+
+    <div class="tool-card-main">
+      <div class="tool-card-body">
+
+        <div class="tool-two-col">
+
+          <!-- Left: Textarea -->
+          <div>
+            <div class="toolbar">
+              <button class="tool-btn" onclick="clearAll()">🗑️ Clear</button>
+              <button class="tool-btn" onclick="copyText()">📋 Copy</button>
+              <button class="tool-btn" onclick="toUpperCase()">🔠 UPPER</button>
+              <button class="tool-btn" onclick="toLowerCase()">🔡 lower</button>
+              <button class="tool-btn" onclick="toTitleCase()">📑 Title</button>
+              <button class="tool-btn" onclick="removeExtraSpaces()">✂️ Trim</button>
+            </div>
+
+            <div class="textarea-wrap">
+              <textarea id="textInput" placeholder="Start typing or paste your text here…" oninput="analyze()"></textarea>
+            </div>
+
+            <div class="char-limit-bar" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;">
+              <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">Character Limit:</span>
+              <input type="number" id="charLimit" placeholder="e.g. 280" min="0" oninput="analyze()" style="width:100px;padding:4px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;outline:none;" />
+              <span id="limitStatus" style="font-size:0.82rem;font-weight:600;color:var(--success);"></span>
+            </div>
+
+            <div class="progress-bar" id="limitBar" style="display:none;margin-top:8px;">
+              <div class="progress-fill" id="limitFill" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <!-- Right: Stats -->
+          <div>
+            <div class="stats-big">
+              <div class="stat-big">
+                <div class="n" id="wordCount">0</div>
+                <div class="l">Words</div>
+              </div>
+              <div class="stat-big">
+                <div class="n" id="charCount">0</div>
+                <div class="l">Characters</div>
+              </div>
+              <div class="stat-big">
+                <div class="n" id="charNoSpace">0</div>
+                <div class="l">Chars (no space)</div>
+              </div>
+            </div>
+
+            <div class="stats-secondary">
+              <div class="stat-sm">
+                <span>Sentences</span>
+                <span class="val" id="sentCount">0</span>
+              </div>
+              <div class="stat-sm">
+                <span>Paragraphs</span>
+                <span class="val" id="paraCount">0</span>
+              </div>
+              <div class="stat-sm">
+                <span>Lines</span>
+                <span class="val" id="lineCount">0</span>
+              </div>
+              <div class="stat-sm">
+                <span>Unique Words</span>
+                <span class="val" id="uniqueCount">0</span>
+              </div>
+              <div class="stat-sm">
+                <span>⏱️ Read Time</span>
+                <span class="val" id="readTime">0 sec</span>
+              </div>
+              <div class="stat-sm">
+                <span>🎤 Speak Time</span>
+                <span class="val" id="speakTime">0 sec</span>
+              </div>
+              <div class="stat-sm">
+                <span>Avg Word Length</span>
+                <span class="val" id="avgWord">—</span>
+              </div>
+              <div class="stat-sm">
+                <span>Longest Word</span>
+                <span class="val" id="longest">—</span>
+              </div>
+            </div>
+
+            <!-- Social Limits -->
+            <div style="margin-top:16px;">
+              <div style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">📱 Platform Limits</div>
+              <div style="display:flex;flex-direction:column;gap:6px;" id="platformLimits"></div>
+            </div>
+
+            <!-- Keywords -->
+            <div style="margin-top:16px;">
+              <div style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">🔑 Top Keywords</div>
+              <div class="keyword-list" id="keywords">
+                <span style="font-size:0.8rem;color:var(--text-muted);">Type something to see keywords…</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ HIGH-VALUE AD: Below Result (Best CTR position) -->
+    <div class="ad-zone ad-result-zone" style="margin:24px 0;text-align:center;">
+      Advertisement — Google AdSense (Below Result · Highest CTR Zone)
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer" style="padding:24px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <a href="../index.html" class="logo" style="color:white;"><div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent-light)">360</span></a>
+    <div style="display:flex;gap:24px;">
+      <a href="../about.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">About</a>
+      <a href="../contact.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Contact</a>
+      <a href="../privacy-policy.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('navLinks').classList.toggle('open'));
+  window.addEventListener('scroll', () =>
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300));
+
+  const platforms = [
+    { name:'Twitter/X', limit:280, icon:'𝕏' },
+    { name:'LinkedIn', limit:3000, icon:'in' },
+    { name:'Instagram', limit:2200, icon:'📸' },
+    { name:'Meta Title', limit:60, icon:'🔍' },
+    { name:'Meta Desc', limit:160, icon:'📄' },
+  ];
+
+  const stopWords = new Set(['a','an','the','and','or','but','in','on','at','to','for','of','with','by','is','was','are','were','be','been','being','have','has','had','do','does','did','will','would','could','should','may','might','shall','can','this','that','these','those','it','its','we','you','he','she','they','them','their','i','me','my','our','your','his','her','its']);
+
+  function analyze() {
+    const text = document.getElementById('textInput').value;
+
+    const words = text.trim() === '' ? [] : text.trim().split(/\s+/);
+    const wordCount = words.length;
+    const charCount = text.length;
+    const charNoSpace = text.replace(/\s/g, '').length;
+    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+    const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+    const lines = text.split('\n').filter(l => l.trim().length > 0).length;
+    const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z]/g,''))).size;
+
+    const readSecs = Math.round(wordCount / 238 * 60);
+    const speakSecs = Math.round(wordCount / 150 * 60);
+
+    const avgLen = wordCount > 0 ? (charNoSpace / wordCount).toFixed(1) : '—';
+    const longest = wordCount > 0 ? words.reduce((a, b) => a.length > b.length ? a : b, '') : '—';
+
+    document.getElementById('wordCount').textContent = wordCount.toLocaleString();
+    document.getElementById('charCount').textContent = charCount.toLocaleString();
+    document.getElementById('charNoSpace').textContent = charNoSpace.toLocaleString();
+    document.getElementById('sentCount').textContent = sentences;
+    document.getElementById('paraCount').textContent = paragraphs;
+    document.getElementById('lineCount').textContent = lines;
+    document.getElementById('uniqueCount').textContent = uniqueWords;
+    document.getElementById('readTime').textContent = readSecs < 60 ? readSecs+'s' : Math.ceil(readSecs/60)+'m '+readSecs%60+'s';
+    document.getElementById('speakTime').textContent = speakSecs < 60 ? speakSecs+'s' : Math.ceil(speakSecs/60)+'m '+speakSecs%60+'s';
+    document.getElementById('avgWord').textContent = avgLen;
+    document.getElementById('longest').textContent = longest.length > 12 ? longest.substring(0,12)+'…' : longest;
+
+    // Platform limits
+    const pDiv = document.getElementById('platformLimits');
+    pDiv.innerHTML = platforms.map(p => {
+      const pct = Math.min(charCount / p.limit * 100, 100);
+      const over = charCount > p.limit;
+      const color = over ? 'var(--danger)' : pct > 80 ? 'var(--warning)' : 'var(--success)';
+      return `
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.78rem;">
+          <span style="width:80px;color:var(--text-secondary);">${p.name}</span>
+          <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;">
+            <div style="height:100%;width:${pct}%;background:${color};border-radius:3px;transition:width 0.3s;"></div>
+          </div>
+          <span style="width:60px;text-align:right;font-weight:600;color:${color};">${charCount}/${p.limit}</span>
+        </div>
+      `;
+    }).join('');
+
+    // Keywords
+    const freq = {};
+    words.forEach(w => {
+      const clean = w.toLowerCase().replace(/[^a-z]/g,'');
+      if (clean.length > 2 && !stopWords.has(clean)) freq[clean] = (freq[clean]||0)+1;
+    });
+    const sorted = Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    const kwDiv = document.getElementById('keywords');
+    if (sorted.length === 0) {
+      kwDiv.innerHTML = '<span style="font-size:0.8rem;color:var(--text-muted);">Type something to see keywords…</span>';
+    } else {
+      kwDiv.innerHTML = sorted.map(([w,c]) =>
+        `<span class="keyword-chip">${w}<span class="count">${c}</span></span>`
+      ).join('');
+    }
+
+    // Character limit
+    const limitVal = parseInt(document.getElementById('charLimit').value);
+    const limitBar  = document.getElementById('limitBar');
+    const limitFill = document.getElementById('limitFill');
+    const limitStat = document.getElementById('limitStatus');
+    if (limitVal > 0) {
+      limitBar.style.display = 'block';
+      const pct = Math.min(charCount / limitVal * 100, 100);
+      limitFill.style.width = pct + '%';
+      limitFill.style.background = charCount > limitVal ? 'var(--danger)' : 'var(--primary)';
+      if (charCount > limitVal) {
+        limitStat.textContent = `⚠️ ${charCount - limitVal} over limit`;
+        limitStat.style.color = 'var(--danger)';
+      } else {
+        limitStat.textContent = `${limitVal - charCount} remaining`;
+        limitStat.style.color = 'var(--success)';
+      }
+    } else {
+      limitBar.style.display = 'none';
+      limitStat.textContent = '';
+    }
+  }
+
+  function clearAll() { document.getElementById('textInput').value=''; analyze(); }
+  function copyText() {
+    navigator.clipboard.writeText(document.getElementById('textInput').value)
+      .then(()=>{ alert('Copied!'); });
+  }
+  function toUpperCase() { document.getElementById('textInput').value = document.getElementById('textInput').value.toUpperCase(); analyze(); }
+  function toLowerCase() { document.getElementById('textInput').value = document.getElementById('textInput').value.toLowerCase(); analyze(); }
+  function toTitleCase()  {
+    document.getElementById('textInput').value = document.getElementById('textInput').value.replace(/\w\S*/g, t=>t.charAt(0).toUpperCase()+t.substr(1).toLowerCase());
+    analyze();
+  }
+  function removeExtraSpaces() { document.getElementById('textInput').value = document.getElementById('textInput').value.replace(/\s+/g,' ').trim(); analyze(); }
+
+  analyze();
+</script>
+
+<!-- Mobile Bottom Tool Bar -->
+<nav class="mobile-tool-bar" aria-label="Quick tool navigation">
+  <a href="emi-calculator.html"><span class="icon">🏦</span>EMI</a>
+  <a href="gst-calculator.html"><span class="icon">📊</span>GST</a>
+  <a href="sip-calculator.html"><span class="icon">📈</span>SIP</a>
+  <a href="age-calculator.html"><span class="icon">🎂</span>Age</a>
+  <a href="bmi-calculator.html"><span class="icon">⚖️</span>BMI</a>
+  <a href="word-counter.html" class="active"><span class="icon">📝</span>Words</a>
+</nav>
+</body>
+</html>
+

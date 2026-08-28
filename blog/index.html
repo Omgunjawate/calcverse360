@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Finance, Investment & Tax Guides | CalcVerse 360</title>
+  <meta name="description" content="Read expert guides on EMI calculation, GST for businesses, SIP investment strategies, and more. Easy-to-understand financial articles for Indians." />
+  <link rel="canonical" href="https://calcverse360.in/blog/" />
+  <link rel="stylesheet" href="../index.css" />
+  <!-- ▼ STEP 1: Uncomment & add your Publisher ID after AdSense approval ▼ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent)">360</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="background:linear-gradient(135deg,#F0F0FF,#E0F7FA);padding:60px 24px;text-align:center;">
+  <div style="max-width:640px;margin:0 auto;">
+    <div class="hero-badge">📝 CalcVerse 360 Blog</div>
+    <h1 style="margin:12px 0 12px;">Learn Finance, Tax &amp; Investment</h1>
+    <p>Simple, expert guides to help you make smarter financial decisions every day.</p>
+    <div class="search-bar" style="max-width:460px;margin:24px auto 0;">
+      <input type="text" id="blogSearch" placeholder="Search articles… e.g. GST, SIP, EMI" autocomplete="off" oninput="searchBlog(this.value)" />
+      <button class="search-btn">🔍</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Ad Banner -->
+    <div class="ad-zone ad-banner" style="margin-bottom:40px;">Advertisement — Google AdSense (728×90)</div>
+
+    <!-- Category Filter -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;">
+      <button class="btn btn-primary btn-sm" id="catAll" onclick="filterCat('all',this)">All</button>
+      <button class="btn btn-outline btn-sm" id="catFinance" onclick="filterCat('finance',this)">💰 Finance</button>
+      <button class="btn btn-outline btn-sm" id="catTax" onclick="filterCat('tax',this)">📊 Tax</button>
+      <button class="btn btn-outline btn-sm" id="catInvest" onclick="filterCat('invest',this)">📈 Investment</button>
+    </div>
+
+    <div class="grid-3" id="blogGrid">
+
+      <a href="emi-guide.html" class="blog-card" data-cat="finance" style="display:block;text-decoration:none;color:inherit;">
+        <div class="blog-card-img">🏦</div>
+        <div class="blog-card-body">
+          <div class="blog-cat">Finance</div>
+          <h3>How to Calculate EMI on a Home Loan in India</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Understand the EMI formula, compare bank offers, and plan your loan repayment smartly with our free EMI calculator.</p>
+          <div class="blog-meta">
+            <span>📅 Aug 1, 2026</span>
+            <span>⏱️ 5 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="gst-guide.html" class="blog-card" data-cat="tax" style="display:block;text-decoration:none;color:inherit;">
+        <div class="blog-card-img">📊</div>
+        <div class="blog-card-body">
+          <div class="blog-cat">Tax</div>
+          <h3>GST Guide for Small Businesses in India 2026</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Everything you need to know about GST registration, filing, and tax slabs explained simply for small business owners.</p>
+          <div class="blog-meta">
+            <span>📅 Aug 1, 2026</span>
+            <span>⏱️ 7 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="sip-guide.html" class="blog-card" data-cat="invest" style="display:block;text-decoration:none;color:inherit;">
+        <div class="blog-card-img">📈</div>
+        <div class="blog-card-body">
+          <div class="blog-cat">Investment</div>
+          <h3>How to Start SIP Investment in 2026 — Beginner Guide</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);">A step-by-step guide to starting your first SIP in India, choosing the right funds, and growing long-term wealth.</p>
+          <div class="blog-meta">
+            <span>📅 Aug 1, 2026</span>
+            <span>⏱️ 6 min read</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Ad Zone -->
+    <div class="ad-zone ad-responsive" style="margin-top:48px;min-height:90px;">Advertisement — Google AdSense (Responsive)</div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:12px;color:white;"><div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent-light)">360</span></div>
+      <p>Free online calculators and tools for everyday Indian needs.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <a href="../tools/emi-calculator.html">EMI Calculator</a>
+      <a href="../tools/gst-calculator.html">GST Calculator</a>
+      <a href="../tools/sip-calculator.html">SIP Calculator</a>
+      <a href="../tools/age-calculator.html">Age Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <a href="emi-guide.html">EMI Guide</a>
+      <a href="gst-guide.html">GST Guide</a>
+      <a href="sip-guide.html">SIP Guide</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcVerse 360. All rights reserved.</span>
+    <span>Made with ❤️ for Bharat 🇮🇳</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('navLinks').classList.toggle('open'));
+
+  function filterCat(cat, btn) {
+    document.querySelectorAll('[id^="cat"]').forEach(b => {
+      b.classList.remove('btn-primary'); b.classList.add('btn-outline');
+    });
+    btn.classList.remove('btn-primary'); btn.classList.add('btn-primary');
+    btn.classList.remove('btn-outline');
+    // Clear search
+    document.getElementById('blogSearch').value = '';
+
+    document.querySelectorAll('#blogGrid .blog-card').forEach(card => {
+      card.style.display = (cat==='all' || card.dataset.cat===cat) ? 'block' : 'none';
+    });
+  }
+
+  function searchBlog(query) {
+    const q = query.toLowerCase().trim();
+    // Reset category buttons
+    document.querySelectorAll('[id^="cat"]').forEach(b => {
+      b.classList.remove('btn-primary'); b.classList.add('btn-outline');
+    });
+    document.getElementById('catAll').classList.add('btn-primary');
+    document.getElementById('catAll').classList.remove('btn-outline');
+
+    document.querySelectorAll('#blogGrid .blog-card').forEach(card => {
+      const title = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
+      const text  = card.querySelector('p')  ? card.querySelector('p').textContent.toLowerCase()  : '';
+      card.style.display = (!q || title.includes(q) || text.includes(q)) ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

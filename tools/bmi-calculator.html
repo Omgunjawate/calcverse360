@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator — Check Body Mass Index Online | CalcVerse 360</title>
+  <meta name="description" content="Free Body Mass Index (BMI) calculator. Check your BMI category, healthy weight range, and ideal weight for men and women." />
+  <meta name="keywords" content="BMI calculator, body mass index calculator India, BMI calculator kg cm, healthy weight calculator" />
+  <link rel="canonical" href="https://calcverse360.in/tools/bmi-calculator.html" />
+  <link rel="stylesheet" href="../index.css" />
+  <!-- ▼ STEP 1: Uncomment & add your Publisher ID after AdSense approval ▼ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <style>
+    .unit-toggle { display:flex; background:var(--bg-alt); border-radius:var(--radius-full); padding:4px; gap:4px; margin-bottom:20px; }
+    .unit-btn    { flex:1; padding:10px; border:none; border-radius:var(--radius-full); background:transparent; font-weight:600; font-size:0.875rem; color:var(--text-secondary); cursor:pointer; transition:var(--transition-fast); }
+    .unit-btn.active { background:white; color:var(--primary); box-shadow:var(--shadow-sm); }
+
+    .bmi-meter {
+      position: relative;
+      margin: 24px 0 8px;
+      height: 20px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(to right, #06B6D4 0%, #10B981 20%, #4F46E5 35%, #F59E0B 50%, #EF4444 70%, #7C3AED 100%);
+      overflow: visible;
+    }
+    .bmi-pointer {
+      position: absolute;
+      top: -4px;
+      width: 28px;
+      height: 28px;
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      transition: left 0.6s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: var(--shadow-md);
+    }
+    .bmi-labels { display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); margin-top:4px; padding:0 2px; }
+
+    .bmi-categories {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .bmi-cat {
+      text-align: center;
+      padding: 10px 4px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      transition: var(--transition-fast);
+    }
+    .bmi-cat .icon { font-size: 20px; }
+    .bmi-cat .label { font-size: 0.68rem; font-weight: 600; margin-top: 4px; }
+    .bmi-cat .range { font-size: 0.65rem; color: var(--text-muted); }
+    .bmi-cat.highlight { border-color: currentColor; }
+
+    .health-tips {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent)">360</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#tools" class="active">Tools</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="tool-page">
+  <div class="tool-container">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span>›</span>
+      <a href="../index.html#tools">Tools</a><span>›</span>
+      <span>BMI Calculator</span>
+    </div>
+
+    <div class="ad-zone ad-banner" style="margin-bottom:24px;">Advertisement — Google AdSense (728×90)</div>
+
+    <div class="tool-header">
+      <div class="tool-badge">⚖️ Health Tool</div>
+      <h1>BMI Calculator</h1>
+      <p style="color:var(--text-secondary);max-width:480px;margin:8px auto 0;">Calculate your Body Mass Index and find out your ideal healthy weight range.</p>
+    </div>
+
+    <div class="tool-card-main">
+      <div class="tool-card-body">
+        <div class="tool-two-col">
+
+          <!-- Inputs -->
+          <div>
+            <div class="form-group">
+              <label>Gender</label>
+              <div style="display:flex;gap:10px;">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:10px 16px;border:2px solid var(--border);border-radius:var(--radius-md);flex:1;font-weight:600;font-size:0.9rem;transition:var(--transition-fast);" id="maleLabel">
+                  <input type="radio" name="gender" value="male" id="genderMale" checked onchange="calc()" style="accent-color:var(--primary);" /> 👨 Male
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:10px 16px;border:2px solid var(--border);border-radius:var(--radius-md);flex:1;font-weight:600;font-size:0.9rem;transition:var(--transition-fast);" id="femaleLabel">
+                  <input type="radio" name="gender" value="female" id="genderFemale" onchange="calc()" style="accent-color:var(--primary);" /> 👩 Female
+                </label>
+              </div>
+            </div>
+
+            <!-- Unit Toggle -->
+            <div class="form-group">
+              <label>Unit System</label>
+              <div class="unit-toggle">
+                <button class="unit-btn active" id="metricBtn" onclick="setUnit('metric', this)">Metric (cm, kg)</button>
+                <button class="unit-btn" id="imperialBtn" onclick="setUnit('imperial', this)">Imperial (ft, lbs)</button>
+              </div>
+            </div>
+
+            <!-- Height -->
+            <div class="form-group" id="heightMetric">
+              <label for="heightCm">Height (cm)</label>
+              <div class="input-group">
+                <input class="form-control" type="number" id="heightCm" value="170" min="50" max="250" oninput="syncSlider('heightCm','hSlider');calc()">
+                <span class="input-suffix">cm</span>
+              </div>
+              <input type="range" class="range-slider" id="hSlider" min="100" max="220" value="170" oninput="syncInput('hSlider','heightCm');calc()">
+              <div class="slider-labels"><span>100cm</span><span>220cm</span></div>
+            </div>
+
+            <div class="form-group" id="heightImperial" style="display:none;">
+              <label>Height</label>
+              <div style="display:flex;gap:8px;">
+                <div class="input-group" style="flex:1;">
+                  <input class="form-control" type="number" id="heightFt" value="5" min="1" max="8" oninput="calc()">
+                  <span class="input-suffix">ft</span>
+                </div>
+                <div class="input-group" style="flex:1;">
+                  <input class="form-control" type="number" id="heightIn" value="7" min="0" max="11" oninput="calc()">
+                  <span class="input-suffix">in</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weight -->
+            <div class="form-group" id="weightMetric">
+              <label for="weightKg">Weight (kg)</label>
+              <div class="input-group">
+                <input class="form-control" type="number" id="weightKg" value="70" min="10" max="300" oninput="syncSlider('weightKg','wSlider');calc()">
+                <span class="input-suffix">kg</span>
+              </div>
+              <input type="range" class="range-slider" id="wSlider" min="30" max="200" value="70" oninput="syncInput('wSlider','weightKg');calc()">
+              <div class="slider-labels"><span>30kg</span><span>200kg</span></div>
+            </div>
+
+            <div class="form-group" id="weightImperial" style="display:none;">
+              <label for="weightLbs">Weight (lbs)</label>
+              <div class="input-group">
+                <input class="form-control" type="number" id="weightLbs" value="154" min="22" max="660" oninput="calc()">
+                <span class="input-suffix">lbs</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="calc()">⚡ Calculate BMI</button>
+          </div>
+
+          <!-- Results -->
+          <div>
+            <div class="result-box">
+              <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:4px;">Your BMI</div>
+              <div class="result-value" id="bmiValue">24.2</div>
+              <div style="display:inline-block;margin-top:8px;padding:4px 16px;border-radius:var(--radius-full);font-size:0.85rem;font-weight:700;" id="bmiLabel">Normal Weight</div>
+            </div>
+
+            <!-- BMI Meter -->
+            <div class="form-group" style="margin-top:20px;">
+              <label>BMI Scale</label>
+              <div class="bmi-meter">
+                <div class="bmi-pointer" id="bmiPointer" style="left:40%;"></div>
+              </div>
+              <div class="bmi-labels">
+                <span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="bmi-categories" id="bmiCategories">
+              <div class="bmi-cat" id="catSevere" style="color:#7C3AED;">
+                <div class="icon">😰</div><div class="label">Severely<br/>Under</div><div class="range">&lt;16</div>
+              </div>
+              <div class="bmi-cat" id="catUnder" style="color:#06B6D4;">
+                <div class="icon">😟</div><div class="label">Under<br/>weight</div><div class="range">16–18.5</div>
+              </div>
+              <div class="bmi-cat" id="catNormal" style="color:#10B981;">
+                <div class="icon">😊</div><div class="label">Normal<br/>weight</div><div class="range">18.5–25</div>
+              </div>
+              <div class="bmi-cat" id="catOver" style="color:#F59E0B;">
+                <div class="icon">😐</div><div class="label">Over<br/>weight</div><div class="range">25–30</div>
+              </div>
+              <div class="bmi-cat" id="catObese" style="color:#EF4444;">
+                <div class="icon">😔</div><div class="label">Obese</div><div class="range">&gt;30</div>
+              </div>
+            </div>
+
+            <!-- Ideal Weight -->
+            <div style="margin-top:20px;display:grid;gap:12px;" class="grid-2">
+              <div class="result-item">
+                <div class="val" id="idealWeight">—</div>
+                <div class="lbl">Ideal Weight Range</div>
+              </div>
+              <div class="result-item">
+                <div class="val" id="weightToLose">—</div>
+                <div class="lbl">Weight to Adjust</div>
+              </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="health-tips" id="healthTips">
+              <div class="tip-item">🥗 <span>Eat a balanced diet with vegetables, proteins, and whole grains.</span></div>
+              <div class="tip-item">🏃 <span>Exercise at least 30 minutes daily for a healthy weight.</span></div>
+              <div class="tip-item">💧 <span>Drink 8–10 glasses of water daily to boost metabolism.</span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ HIGH-VALUE AD: Below Result (Best CTR position) -->
+    <div class="ad-zone ad-result-zone" style="margin:24px 0;text-align:center;">
+      Advertisement — Google AdSense (Below Result · Highest CTR Zone)
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer" style="padding:24px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <a href="../index.html" class="logo" style="color:white;"><div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent-light)">360</span></a>
+    <div style="display:flex;gap:24px;">
+      <a href="../about.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">About</a>
+      <a href="../contact.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Contact</a>
+      <a href="../privacy-policy.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('navLinks').classList.toggle('open'));
+  window.addEventListener('scroll', () =>
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300));
+
+  let unit = 'metric';
+
+  function setUnit(u, btn) {
+    unit = u;
+    document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('heightMetric').style.display = u === 'metric' ? '' : 'none';
+    document.getElementById('weightMetric').style.display = u === 'metric' ? '' : 'none';
+    document.getElementById('heightImperial').style.display = u === 'imperial' ? '' : 'none';
+    document.getElementById('weightImperial').style.display = u === 'imperial' ? '' : 'none';
+    calc();
+  }
+
+  function syncSlider(iId, sId) { document.getElementById(sId).value = document.getElementById(iId).value; }
+  function syncInput(sId, iId) { document.getElementById(iId).value = document.getElementById(sId).value; }
+
+  const categories = [
+    { id:'catSevere', min:0,    max:16,   label:'Severely Underweight', color:'#7C3AED', bg:'rgba(124,58,237,0.1)' },
+    { id:'catUnder',  min:16,   max:18.5, label:'Underweight',          color:'#06B6D4', bg:'rgba(6,182,212,0.1)'  },
+    { id:'catNormal', min:18.5, max:25,   label:'Normal Weight ✅',      color:'#10B981', bg:'rgba(16,185,129,0.1)' },
+    { id:'catOver',   min:25,   max:30,   label:'Overweight',           color:'#F59E0B', bg:'rgba(245,158,11,0.1)' },
+    { id:'catObese',  min:30,   max:999,  label:'Obese',                color:'#EF4444', bg:'rgba(239,68,68,0.1)'  },
+  ];
+
+  const tipsMap = {
+    catSevere: ['🥗 Increase caloric intake with nutritious foods.', '🥛 Include protein-rich foods like eggs, milk, legumes.', '🏋️ Do strength training to build muscle mass.'],
+    catUnder:  ['🍚 Eat more calorie-dense healthy foods.', '🥜 Add nuts, seeds, and healthy fats to your diet.', '🏋️ Include resistance training to gain muscle.'],
+    catNormal: ['✅ Great job! Maintain your healthy weight.', '🥗 Continue eating balanced meals.', '🏃 Keep exercising 30 mins daily.'],
+    catOver:   ['🥗 Reduce processed foods and sugar intake.', '🚶 Walk at least 10,000 steps daily.', '💧 Stay hydrated — drink 8–10 glasses of water.'],
+    catObese:  ['👨‍⚕️ Consult a doctor for a personalized plan.', '🚫 Avoid fried and high-calorie foods.', '🚶 Start with low-impact exercises like walking or swimming.'],
+  };
+
+  function calc() {
+    let h, w;
+    if (unit === 'metric') {
+      h = parseFloat(document.getElementById('heightCm').value) / 100;
+      w = parseFloat(document.getElementById('weightKg').value);
+    } else {
+      const ft = parseFloat(document.getElementById('heightFt').value) || 0;
+      const inch = parseFloat(document.getElementById('heightIn').value) || 0;
+      h = (ft * 12 + inch) * 0.0254;
+      w = (parseFloat(document.getElementById('weightLbs').value) || 0) * 0.453592;
+    }
+
+    if (!h || !w) return;
+    const bmi = w / (h * h);
+    document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+
+    // Pointer
+    const clamp = Math.min(Math.max(bmi, 15), 40);
+    const pct = (clamp - 15) / (40 - 15) * 100;
+    document.getElementById('bmiPointer').style.left = pct + '%';
+
+    // Highlight category
+    let activeCat = null;
+    categories.forEach(c => {
+      const el = document.getElementById(c.id);
+      const active = bmi >= c.min && bmi < c.max;
+      el.style.background = active ? c.bg : '';
+      el.style.borderColor = active ? c.color : 'transparent';
+      if (active) { activeCat = c; }
+    });
+
+    if (activeCat) {
+      const lbl = document.getElementById('bmiLabel');
+      lbl.textContent = activeCat.label;
+      lbl.style.background = activeCat.bg;
+      lbl.style.color = activeCat.color;
+
+      // Tips
+      const tips = tipsMap[activeCat.id];
+      document.getElementById('healthTips').innerHTML = tips.map(t =>
+        `<div class="tip-item">${t.split(' ')[0]} <span>${t.substring(t.indexOf(' ')+1)}</span></div>`
+      ).join('');
+    }
+
+    // Ideal weight
+    const idealMin = 18.5 * h * h;
+    const idealMax = 24.9 * h * h;
+    document.getElementById('idealWeight').textContent = Math.round(idealMin) + '–' + Math.round(idealMax) + ' kg';
+
+    const diff = w - idealMax;
+    if (diff > 0.5) {
+      document.getElementById('weightToLose').textContent = '−' + diff.toFixed(1) + ' kg';
+      document.getElementById('weightToLose').style.color = 'var(--danger)';
+    } else if (diff < -0.5) {
+      document.getElementById('weightToLose').textContent = '+' + Math.abs(diff).toFixed(1) + ' kg';
+      document.getElementById('weightToLose').style.color = 'var(--warning)';
+    } else {
+      document.getElementById('weightToLose').textContent = '✅ Ideal!';
+      document.getElementById('weightToLose').style.color = 'var(--success)';
+    }
+  }
+
+  calc();
+</script>
+
+<!-- Mobile Bottom Tool Bar -->
+<nav class="mobile-tool-bar" aria-label="Quick tool navigation">
+  <a href="emi-calculator.html"><span class="icon">🏦</span>EMI</a>
+  <a href="gst-calculator.html"><span class="icon">📊</span>GST</a>
+  <a href="sip-calculator.html"><span class="icon">📈</span>SIP</a>
+  <a href="age-calculator.html"><span class="icon">🎂</span>Age</a>
+  <a href="bmi-calculator.html" class="active"><span class="icon">⚖️</span>BMI</a>
+  <a href="word-counter.html"><span class="icon">📝</span>Words</a>
+</nav>
+</body>
+</html>

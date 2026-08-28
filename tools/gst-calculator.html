@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Calculator — Calculate GST Online Free | CalcVerse 360</title>
+  <meta name="description" content="Free GST calculator for Indian businesses. Calculate GST inclusive & exclusive amounts, CGST, SGST, IGST for 5%, 12%, 18%, 28% tax slabs." />
+  <meta name="keywords" content="GST calculator, GST calculator India, GST inclusive exclusive, CGST SGST calculator, GST 18 percent" />
+  <link rel="canonical" href="https://calcverse360.in/tools/gst-calculator.html" />
+  <link rel="stylesheet" href="../index.css" />
+  <!-- ▼ STEP 1: Uncomment & add your Publisher ID after AdSense approval ▼ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <style>
+    .gst-slabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .slab-btn {
+      padding: 16px 8px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-align: center;
+    }
+    .slab-btn span { display: block; font-size: 0.7rem; font-weight: 500; color: var(--text-muted); margin-top: 4px; }
+    .slab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .slab-btn.active span { color: rgba(255,255,255,0.8); }
+    .slab-btn:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+
+    .mode-toggle {
+      display: flex;
+      background: var(--bg-alt);
+      border-radius: var(--radius-full);
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .mode-btn.active { background: white; color: var(--primary); box-shadow: var(--shadow-sm); }
+
+    .breakdown-table { width: 100%; margin-top: 20px; }
+    .breakdown-table td { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .breakdown-table td:last-child { text-align: right; font-weight: 600; color: var(--text-primary); }
+    .breakdown-table tr:last-child td { border-bottom: none; font-size: 1rem; color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent)">360</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#tools" class="active">Tools</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="tool-page">
+  <div class="tool-container">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span>›</span>
+      <a href="../index.html#tools">Tools</a><span>›</span>
+      <span>GST Calculator</span>
+    </div>
+
+    <div class="ad-zone ad-banner" style="margin-bottom:24px;">Advertisement — Google AdSense (728×90)</div>
+
+    <div class="tool-header">
+      <div class="tool-badge">📊 Finance Tool</div>
+      <h1>GST Calculator</h1>
+      <p style="color:var(--text-secondary);max-width:480px;margin:8px auto 0;">Calculate GST amount for any product or service. Supports all GST slabs.</p>
+    </div>
+
+    <div class="tool-card-main">
+      <div class="tool-card-body">
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="modeExcl" onclick="setMode('exclusive', this)">➕ Add GST (Exclusive)</button>
+          <button class="mode-btn" id="modeIncl" onclick="setMode('inclusive', this)">➖ Remove GST (Inclusive)</button>
+        </div>
+
+        <!-- Amount Input -->
+        <div class="form-group">
+          <label for="amount" id="amountLabel">Original Amount (Before GST) — ₹</label>
+          <div class="input-group input-with-prefix">
+            <span class="input-prefix">₹</span>
+            <input class="form-control" type="number" id="amount" value="10000" min="0" step="1" oninput="calculate()" placeholder="Enter amount…" />
+          </div>
+        </div>
+
+        <!-- GST Slabs -->
+        <div class="form-group">
+          <label>Select GST Rate</label>
+          <div class="gst-slabs">
+            <button class="slab-btn" onclick="setSlab(3, this)">3%<span>Gold, Silver</span></button>
+            <button class="slab-btn" onclick="setSlab(5, this)">5%<span>Food, Transport</span></button>
+            <button class="slab-btn active" onclick="setSlab(12, this)">12%<span>Business Services</span></button>
+            <button class="slab-btn" onclick="setSlab(18, this)">18%<span>IT, Finance</span></button>
+            <button class="slab-btn" onclick="setSlab(28, this)">28%<span>Luxury, Auto</span></button>
+            <button class="slab-btn" onclick="setSlab(0, this)">Custom<span>Enter below</span></button>
+          </div>
+          <input class="form-control" type="number" id="customRate" placeholder="Custom rate %" min="0" max="100" step="0.1" oninput="customRateInput()" style="margin-top:8px;" />
+        </div>
+
+        <!-- Results -->
+        <div id="results">
+          <div class="result-box">
+            <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px;" id="resultLabel">GST Amount (18%)</div>
+            <div class="result-value" id="gstAmount">₹1,800</div>
+          </div>
+
+          <table class="breakdown-table">
+            <tr>
+              <td style="color:var(--text-secondary);">Original Amount</td>
+              <td id="origAmt">₹10,000</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text-secondary);">CGST (<span id="cgstPct">9%</span>)</td>
+              <td id="cgstAmt">₹900</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text-secondary);">SGST (<span id="sgstPct">9%</span>)</td>
+              <td id="sgstAmt">₹900</td>
+            </tr>
+            <tr>
+              <td><strong>Total Amount (incl. GST)</strong></td>
+              <td id="totalAmt">₹11,800</td>
+            </tr>
+          </table>
+        </div>
+
+        <button class="btn btn-primary w-full" style="margin-top:20px;" onclick="copyResult()">📋 Copy Result</button>
+
+        <!-- Quick Reference -->
+        <div style="margin-top:28px;">
+          <h3 style="font-size:0.95rem;margin-bottom:12px;">📋 GST Slab Reference</h3>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+            <div style="background:var(--bg-alt);padding:12px;border-radius:var(--radius-md);">
+              <div style="font-weight:700;color:var(--primary);">0% (Exempt)</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Basic groceries, healthcare, education</div>
+            </div>
+            <div style="background:var(--bg-alt);padding:12px;border-radius:var(--radius-md);">
+              <div style="font-weight:700;color:var(--success);">5%</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Essential food items, transport, medicine</div>
+            </div>
+            <div style="background:var(--bg-alt);padding:12px;border-radius:var(--radius-md);">
+              <div style="font-weight:700;color:var(--warning);">12%</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Business class tickets, processed foods</div>
+            </div>
+            <div style="background:var(--bg-alt);padding:12px;border-radius:var(--radius-md);">
+              <div style="font-weight:700;color:var(--accent);">18%</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">IT services, financial services, hotels</div>
+            </div>
+            <div style="background:var(--bg-alt);padding:12px;border-radius:var(--radius-md);">
+              <div style="font-weight:700;color:var(--danger);">28%</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Luxury goods, auto, tobacco, casinos</div>
+            </div>
+            <div style="background:var(--bg-alt);padding:12px;border-radius:var(--radius-md);">
+              <div style="font-weight:700;color:var(--primary);">3%</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Gold, silver, precious metals</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ★ HIGH-VALUE AD: Below Result (Best CTR position) -->
+    <div class="ad-zone ad-result-zone" style="margin:24px 0;text-align:center;">
+      Advertisement — Google AdSense (Below Result · Highest CTR Zone)
+    </div>
+
+    <div class="card" style="margin-top:32px;">
+      <h2 style="font-size:1.1rem;margin-bottom:12px;">📖 Understanding GST in India</h2>
+      <div class="article-content">
+        <p>Goods and Services Tax (GST) is a comprehensive indirect tax levied on the manufacture, sale, and consumption of goods and services throughout India. It replaced a complex system of multiple taxes levied by the Central and State Governments.</p>
+        <h3>CGST vs SGST vs IGST</h3>
+        <ul>
+          <li><strong>CGST</strong>: Central GST — collected by Central Government (50% of total GST)</li>
+          <li><strong>SGST</strong>: State GST — collected by State Government (50% of total GST)</li>
+          <li><strong>IGST</strong>: Integrated GST — for interstate transactions, collected by Centre</li>
+        </ul>
+        <p>For example, if GST is 18%, then CGST = 9% and SGST = 9% for intrastate transactions.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer" style="padding:24px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <a href="../index.html" class="logo" style="color:white;"><div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent-light)">360</span></a>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;">
+      <a href="../about.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">About</a>
+      <a href="../contact.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Contact</a>
+      <a href="../privacy-policy.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('navLinks').classList.toggle('open'));
+  window.addEventListener('scroll', () =>
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300));
+
+  let gstRate = 12;
+  let mode = 'exclusive';
+
+  function setSlab(rate, btn) {
+    gstRate = rate;
+    document.querySelectorAll('.slab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (rate > 0) document.getElementById('customRate').value = '';
+    calculate();
+  }
+
+  function customRateInput() {
+    const val = parseFloat(document.getElementById('customRate').value);
+    if (!isNaN(val)) {
+      gstRate = val;
+      document.querySelectorAll('.slab-btn').forEach(b => b.classList.remove('active'));
+      calculate();
+    }
+  }
+
+  function setMode(m, btn) {
+    mode = m;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('amountLabel').textContent =
+      m === 'exclusive' ? 'Original Amount (Before GST) — ₹' : 'Total Amount (Including GST) — ₹';
+    calculate();
+  }
+
+  function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function calculate() {
+    const amt = parseFloat(document.getElementById('amount').value) || 0;
+    let original, gst, total;
+
+    if (mode === 'exclusive') {
+      original = amt;
+      gst = amt * gstRate / 100;
+      total = amt + gst;
+    } else {
+      total = amt;
+      original = amt / (1 + gstRate / 100);
+      gst = total - original;
+    }
+
+    const half = gstRate / 2;
+    document.getElementById('resultLabel').textContent = `GST Amount (${gstRate}%)`;
+    document.getElementById('gstAmount').textContent = fmt(gst);
+    document.getElementById('origAmt').textContent = fmt(original);
+    document.getElementById('cgstPct').textContent = half + '%';
+    document.getElementById('sgstPct').textContent = half + '%';
+    document.getElementById('cgstAmt').textContent = fmt(gst / 2);
+    document.getElementById('sgstAmt').textContent = fmt(gst / 2);
+    document.getElementById('totalAmt').textContent = fmt(total);
+  }
+
+  function copyResult() {
+    const text = `GST Calculation (${gstRate}%)\nOriginal: ${document.getElementById('origAmt').textContent}\nGST: ${document.getElementById('gstAmount').textContent}\nTotal: ${document.getElementById('totalAmt').textContent}`;
+    navigator.clipboard.writeText(text).then(() => alert('Copied to clipboard!'));
+  }
+
+  calculate();
+</script>
+
+<!-- Mobile Bottom Tool Bar -->
+<nav class="mobile-tool-bar" aria-label="Quick tool navigation">
+  <a href="emi-calculator.html"><span class="icon">🏦</span>EMI</a>
+  <a href="gst-calculator.html" class="active"><span class="icon">📊</span>GST</a>
+  <a href="sip-calculator.html"><span class="icon">📈</span>SIP</a>
+  <a href="age-calculator.html"><span class="icon">🎂</span>Age</a>
+  <a href="bmi-calculator.html"><span class="icon">⚖️</span>BMI</a>
+  <a href="word-counter.html"><span class="icon">📝</span>Words</a>
+</nav>
+</body>
+</html>

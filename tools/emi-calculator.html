@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI Calculator — Calculate Loan EMI Online Free | CalcVerse 360</title>
+  <meta name="description" content="Free EMI calculator for home loan, car loan, and personal loan. Calculate monthly EMI, total interest, and repayment schedule instantly. No signup required." />
+  <meta name="keywords" content="EMI calculator, home loan EMI, car loan EMI, personal loan EMI, loan EMI calculator India" />
+  <link rel="canonical" href="https://calcverse360.in/tools/emi-calculator.html" />
+  <link rel="stylesheet" href="../index.css" />
+  <!-- ▼ STEP 1: Uncomment & add your Publisher ID after AdSense approval ▼ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  
+  <!-- SEO: Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EMI Calculator India",
+    "operatingSystem": "Web",
+    "applicationCategory": "FinanceApplication",
+    "description": "Free EMI calculator for home loan, car loan, and personal loan in India. Calculate monthly EMI, total interest, and repayment schedule instantly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <style>
+    .emi-tabs { display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap; }
+    .emi-tab {
+      padding:8px 20px; border-radius:var(--radius-full); border:2px solid var(--border);
+      background:white; font-size:0.875rem; font-weight:600; color:var(--text-secondary);
+      cursor:pointer; transition:var(--transition-fast);
+    }
+    .emi-tab.active { background:var(--primary); color:white; border-color:var(--primary); }
+    .emi-tab:hover:not(.active) { border-color:var(--primary); color:var(--primary); }
+
+    .chart-wrap {
+      display:flex; align-items:center; justify-content:center;
+      gap:32px; flex-wrap:wrap; margin-top:24px;
+    }
+    .pie-container { position:relative; width:180px; height:180px; }
+    canvas#pieChart { border-radius:50%; }
+    .pie-legend { display:flex; flex-direction:column; gap:12px; }
+    .legend-item { display:flex; align-items:center; gap:10px; font-size:0.85rem; }
+    .legend-dot  { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+
+    .schedule-table {
+      width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:16px;
+    }
+    .schedule-table th {
+      background:var(--bg-alt); padding:10px 14px; text-align:left;
+      font-weight:700; color:var(--text-primary); border-bottom:2px solid var(--border);
+    }
+    .schedule-table td {
+      padding:10px 14px; border-bottom:1px solid var(--border); color:var(--text-secondary);
+    }
+    .schedule-table tr:hover td { background:rgba(79,70,229,0.03); }
+    .table-wrap { max-height:320px; overflow-y:auto; border:1px solid var(--border); border-radius:var(--radius-md); -webkit-overflow-scrolling:touch; }
+
+    /* Mobile EMI tab fixes */
+    @media (max-width: 600px) {
+      .emi-tab { padding:8px 12px; font-size:0.78rem; }
+      .emi-tabs { gap:6px; }
+      .pie-container { width:140px; height:140px; }
+      canvas#pieChart { width:140px !important; height:140px !important; }
+      .schedule-table th, .schedule-table td { padding:8px 10px; font-size:0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent)">360</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#tools" class="active">Tools</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="tool-page">
+  <div class="tool-container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#tools">Tools</a>
+      <span>›</span>
+      <span>EMI Calculator</span>
+    </div>
+
+    <!-- Ad Banner -->
+    <div class="ad-zone ad-banner" style="margin-bottom:24px;">Advertisement — Google AdSense (728×90)</div>
+
+    <!-- Tool Header -->
+    <div class="tool-header">
+      <div class="tool-badge">🏦 Finance Tool</div>
+      <h1>EMI Calculator</h1>
+      <p style="color:var(--text-secondary);max-width:540px;margin:8px auto 0;">Calculate your monthly loan EMI for home, car, or personal loans in seconds.</p>
+    </div>
+
+    <div class="tool-card-main">
+      <div class="tool-card-body">
+
+        <!-- Loan Type Tabs -->
+        <div class="emi-tabs">
+          <button class="emi-tab active" onclick="setType('Home Loan', this)">🏠 Home Loan</button>
+          <button class="emi-tab" onclick="setType('Car Loan', this)">🚗 Car Loan</button>
+          <button class="emi-tab" onclick="setType('Personal Loan', this)">👤 Personal Loan</button>
+          <button class="emi-tab" onclick="setType('Education Loan', this)">🎓 Education Loan</button>
+        </div>
+
+        <div class="tool-two-col">
+
+          <div>
+            <!-- Loan Amount -->
+            <div class="form-group">
+              <label for="loanAmount">Loan Amount (₹)</label>
+              <div class="input-group input-with-prefix">
+                <span class="input-prefix">₹</span>
+                <input class="form-control" type="number" id="loanAmount" value="1000000" min="10000" max="100000000" oninput="syncSlider('loanAmount','loanSlider');calculate()">
+              </div>
+              <input type="range" class="range-slider" id="loanSlider" min="10000" max="10000000" step="10000" value="1000000" oninput="syncInput('loanSlider','loanAmount');calculate()">
+              <div class="slider-labels"><span>₹10K</span><span>₹1Cr</span></div>
+            </div>
+
+            <!-- Interest Rate -->
+            <div class="form-group">
+              <label for="interestRate">Annual Interest Rate (%)</label>
+              <div class="input-group">
+                <input class="form-control" type="number" id="interestRate" value="8.5" min="1" max="36" step="0.1" oninput="syncSlider('interestRate','rateSlider');calculate()">
+                <span class="input-suffix">%</span>
+              </div>
+              <input type="range" class="range-slider" id="rateSlider" min="1" max="30" step="0.1" value="8.5" oninput="syncInput('rateSlider','interestRate');calculate()">
+              <div class="slider-labels"><span>1%</span><span>30%</span></div>
+            </div>
+
+            <!-- Tenure -->
+            <div class="form-group">
+              <label for="tenure">Loan Tenure</label>
+              <div style="display:flex;gap:8px;">
+                <input class="form-control" type="number" id="tenureYears" value="20" min="1" max="30" oninput="calculate()" style="flex:1;">
+                <select class="form-control" id="tenureType" onchange="calculate()" style="flex:1;">
+                  <option value="years">Years</option>
+                  <option value="months">Months</option>
+                </select>
+              </div>
+              <input type="range" class="range-slider" id="tenureSlider" min="1" max="30" step="1" value="20" oninput="document.getElementById('tenureYears').value=this.value;calculate()">
+              <div class="slider-labels"><span>1 yr</span><span>30 yrs</span></div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="calculate()" id="calcBtn">⚡ Calculate EMI</button>
+          </div>
+
+          <!-- Results -->
+          <div id="resultPanel">
+            <div class="result-box">
+              <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px;">Monthly EMI</div>
+              <div class="result-value" id="emiResult">₹8,678</div>
+              <div class="result-label" id="loanTypeLabel">Home Loan</div>
+            </div>
+
+            <div class="result-grid" style="margin-top:16px;">
+              <div class="result-item">
+                <div class="val" id="principalResult">₹10,00,000</div>
+                <div class="lbl">Principal</div>
+              </div>
+              <div class="result-item">
+                <div class="val" id="interestResult">₹11,29,700</div>
+                <div class="lbl">Total Interest</div>
+              </div>
+              <div class="result-item">
+                <div class="val" id="totalResult">₹21,29,700</div>
+                <div class="lbl">Total Payment</div>
+              </div>
+            </div>
+
+            <!-- Pie Chart -->
+            <div class="chart-wrap">
+              <div class="pie-container">
+                <canvas id="pieChart" width="180" height="180"></canvas>
+              </div>
+              <div class="pie-legend">
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:#4F46E5;"></div>
+                  <span>Principal: <strong id="pieP">47%</strong></span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:#06B6D4;"></div>
+                  <span>Interest: <strong id="pieI">53%</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ★ HIGH-VALUE AD: Below Result (Best CTR position on calculator sites) -->
+      <div class="ad-zone ad-result-zone" style="margin:24px 0;text-align:center;min-height:120px;">
+        <!-- Replace with AdSense code: Responsive ad unit (300×250 on mobile, 728×90 on desktop) -->
+        Advertisement — Google AdSense (Below Result · Highest CTR Zone)
+      </div>
+
+      <!-- Amortization Schedule -->
+      <div class="tool-card-aside">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:1rem;">📅 Amortization Schedule</h3>
+          <button class="btn btn-outline btn-sm" onclick="downloadCSV()">⬇️ Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>EMI Paid</th>
+                <th>Principal</th>
+                <th>Interest</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Zone -->
+    <div class="ad-zone ad-responsive" style="margin-top:32px;min-height:90px;">Advertisement — Google AdSense (Responsive)</div>
+
+    <!-- Info Article -->
+    <div class="card" style="margin-top:32px;">
+      <h2 style="font-size:1.1rem;margin-bottom:12px;">📖 What is EMI?</h2>
+      <div class="article-content">
+        <p>EMI (Equated Monthly Installment) is a fixed payment amount made by a borrower to a lender at a specified date each calendar month. EMIs are used to pay off both interest and principal each month over a specified number of years until the loan is fully paid off.</p>
+        <h3>EMI Formula</h3>
+        <p>The formula to calculate EMI is: <strong>EMI = [P × R × (1+R)^N] / [(1+R)^N – 1]</strong></p>
+        <p>Where: <strong>P</strong> = Principal loan amount, <strong>R</strong> = Monthly interest rate, <strong>N</strong> = Number of monthly installments</p>
+        <h3>Types of Loans</h3>
+        <ul>
+          <li><strong>Home Loan</strong>: Typically 6.5–9% p.a., tenure up to 30 years</li>
+          <li><strong>Car Loan</strong>: Typically 7–12% p.a., tenure up to 7 years</li>
+          <li><strong>Personal Loan</strong>: Typically 10–24% p.a., tenure up to 5 years</li>
+          <li><strong>Education Loan</strong>: Typically 8–13% p.a., tenure up to 15 years</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <a href="../index.html" class="logo" style="color:white;"><div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent-light)">360</span></a>
+    </div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;">
+      <a href="../about.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">About</a>
+      <a href="../contact.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Contact</a>
+      <a href="../privacy-policy.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Privacy Policy</a>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:16px auto 0;font-size:0.8rem;color:rgba(255,255,255,0.4);">© 2026 CalcVerse 360</div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Nav
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('navLinks').classList.toggle('open'));
+  window.addEventListener('scroll', () =>
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300));
+
+  let currentType = 'Home Loan';
+  function setType(type, btn) {
+    currentType = type;
+    document.querySelectorAll('.emi-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('loanTypeLabel').textContent = type;
+    calculate();
+  }
+
+  function syncSlider(inputId, sliderId) {
+    document.getElementById(sliderId).value = document.getElementById(inputId).value;
+  }
+  function syncInput(sliderId, inputId) {
+    document.getElementById(inputId).value = document.getElementById(sliderId).value;
+  }
+
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  let scheduleData = [];
+
+  function calculate() {
+    const P = parseFloat(document.getElementById('loanAmount').value) || 0;
+    const annualRate = parseFloat(document.getElementById('interestRate').value) || 0;
+    const tenureVal = parseFloat(document.getElementById('tenureYears').value) || 0;
+    const tenureType = document.getElementById('tenureType').value;
+    const N = tenureType === 'years' ? tenureVal * 12 : tenureVal;
+    document.getElementById('tenureSlider').value = tenureType === 'years' ? tenureVal : Math.round(tenureVal/12);
+    const R = annualRate / 12 / 100;
+
+    if (P <= 0 || R <= 0 || N <= 0) return;
+
+    const EMI = P * R * Math.pow(1+R,N) / (Math.pow(1+R,N)-1);
+    const totalPay = EMI * N;
+    const totalInt = totalPay - P;
+
+    document.getElementById('emiResult').textContent = fmt(EMI);
+    document.getElementById('principalResult').textContent = fmt(P);
+    document.getElementById('interestResult').textContent = fmt(totalInt);
+    document.getElementById('totalResult').textContent = fmt(totalPay);
+
+    const pPct = Math.round(P / totalPay * 100);
+    const iPct = 100 - pPct;
+    document.getElementById('pieP').textContent = pPct + '%';
+    document.getElementById('pieI').textContent = iPct + '%';
+    drawPie(pPct, iPct);
+    buildSchedule(P, R, EMI, N);
+  }
+
+  function drawPie(pPct, iPct) {
+    const canvas = document.getElementById('pieChart');
+    const ctx = canvas.getContext('2d');
+    const cx = 90, cy = 90, r = 80;
+    ctx.clearRect(0,0,180,180);
+
+    function arc(start, end, color) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, end);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    const pAngle = (pPct / 100) * 2 * Math.PI;
+    arc(-Math.PI/2, -Math.PI/2 + pAngle, '#4F46E5');
+    arc(-Math.PI/2 + pAngle, -Math.PI/2 + 2*Math.PI, '#06B6D4');
+
+    // Center hole
+    ctx.beginPath();
+    ctx.arc(cx, cy, 45, 0, 2*Math.PI);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+  }
+
+  function buildSchedule(P, R, EMI, N) {
+    let balance = P;
+    scheduleData = [];
+    const tbody = document.getElementById('scheduleBody');
+    tbody.innerHTML = '';
+
+    const years = Math.ceil(N / 12);
+    for (let y = 1; y <= years; y++) {
+      let yPrincipal = 0, yInterest = 0, yEMI = 0;
+      const months = Math.min(12, N - (y-1)*12);
+      for (let m = 0; m < months; m++) {
+        const intPay = balance * R;
+        const prinPay = Math.min(EMI - intPay, balance);
+        balance -= prinPay;
+        yPrincipal += prinPay;
+        yInterest += intPay;
+        yEMI += EMI;
+      }
+      scheduleData.push([y, yEMI, yPrincipal, yInterest, Math.max(0,balance)]);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>Year ${y}</td><td>${fmt(yEMI)}</td><td>${fmt(yPrincipal)}</td><td>${fmt(yInterest)}</td><td>${fmt(Math.max(0,balance))}</td>`;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function downloadCSV() {
+    let csv = 'Year,EMI Paid,Principal,Interest,Balance\n';
+    scheduleData.forEach(r => csv += r.join(',') + '\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = 'emi-schedule.csv';
+    a.click();
+  }
+
+  calculate();
+</script>
+
+<!-- Mobile Bottom Tool Bar -->
+<nav class="mobile-tool-bar" aria-label="Quick tool navigation">
+  <a href="emi-calculator.html" class="active"><span class="icon">🏦</span>EMI</a>
+  <a href="gst-calculator.html"><span class="icon">📊</span>GST</a>
+  <a href="sip-calculator.html"><span class="icon">📈</span>SIP</a>
+  <a href="age-calculator.html"><span class="icon">🎂</span>Age</a>
+  <a href="bmi-calculator.html"><span class="icon">⚖️</span>BMI</a>
+  <a href="word-counter.html"><span class="icon">📝</span>Words</a>
+</nav>
+</body>
+</html>

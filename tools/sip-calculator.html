@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIP Calculator — Calculate Mutual Fund Returns | CalcVerse 360</title>
+  <meta name="description" content="Free SIP (Systematic Investment Plan) calculator. Calculate your mutual fund returns, estimate future wealth, and plan your investments for 2026 and beyond." />
+  <meta name="keywords" content="SIP calculator, mutual fund calculator, SIP returns calculator India, investment calculator, SIP calculator 2026" />
+  <link rel="canonical" href="https://calcverse360.in/tools/sip-calculator.html" />
+  <link rel="stylesheet" href="../index.css" />
+  <!-- ▼ STEP 1: Uncomment & add your Publisher ID after AdSense approval ▼ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  
+  <!-- SEO: Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SIP Calculator India",
+    "operatingSystem": "Web",
+    "applicationCategory": "FinanceApplication",
+    "description": "Free SIP (Systematic Investment Plan) calculator. Calculate your mutual fund returns and estimate future wealth.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <style>
+    .bar-chart { display:flex; align-items:flex-end; gap:6px; height:180px; margin-top:16px; padding:0 4px; }
+    .bar-group { display:flex; flex-direction:column; align-items:center; flex:1; gap:2px; min-width:0; }
+    .bar-stack { width:100%; display:flex; flex-direction:column; border-radius:4px 4px 0 0; overflow:hidden; transition:height 0.6s ease; }
+    .bar-invested { background: #4F46E5; }
+    .bar-returns  { background: #06B6D4; }
+    .bar-year     { font-size:0.65rem; color:var(--text-muted); white-space:nowrap; }
+
+    .chart-legend { display:flex; gap:20px; justify-content:center; margin-top:12px; }
+    .leg-item     { display:flex; align-items:center; gap:6px; font-size:0.78rem; }
+    .leg-dot      { width:10px; height:10px; border-radius:2px; }
+
+    .comparison-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .comparison-card h4 { font-size:0.85rem; margin-bottom:8px; color:var(--text-secondary); }
+    .comparison-card .val { font-size:1.1rem; font-weight:700; color:var(--primary); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent)">360</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#tools" class="active">Tools</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="tool-page">
+  <div class="tool-container">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span>›</span>
+      <a href="../index.html#tools">Tools</a><span>›</span>
+      <span>SIP Calculator</span>
+    </div>
+
+    <div class="ad-zone ad-banner" style="margin-bottom:24px;">Advertisement — Google AdSense (728×90)</div>
+
+    <div class="tool-header">
+      <div class="tool-badge">📈 Investment Tool</div>
+      <h1>SIP Calculator</h1>
+      <p style="color:var(--text-secondary);max-width:500px;margin:8px auto 0;">Calculate your Systematic Investment Plan returns and plan your financial future.</p>
+    </div>
+
+    <div class="tool-card-main">
+      <div class="tool-card-body">
+        <div class="tool-two-col">
+
+          <!-- Inputs -->
+          <div>
+            <div class="form-group">
+              <label for="monthly">Monthly Investment (₹)</label>
+              <div class="input-group input-with-prefix">
+                <span class="input-prefix">₹</span>
+                <input class="form-control" type="number" id="monthly" value="5000" min="100" max="1000000" oninput="syncSlider('monthly','mSlider');calc()">
+              </div>
+              <input type="range" class="range-slider" id="mSlider" min="500" max="100000" step="500" value="5000" oninput="syncInput('mSlider','monthly');calc()">
+              <div class="slider-labels"><span>₹500</span><span>₹1L</span></div>
+            </div>
+
+            <div class="form-group">
+              <label for="rate">Expected Annual Return (%)</label>
+              <div class="input-group">
+                <input class="form-control" type="number" id="rate" value="12" min="1" max="50" step="0.5" oninput="syncSlider('rate','rSlider');calc()">
+                <span class="input-suffix">%</span>
+              </div>
+              <input type="range" class="range-slider" id="rSlider" min="1" max="30" step="0.5" value="12" oninput="syncInput('rSlider','rate');calc()">
+              <div class="slider-labels"><span>1%</span><span>30%</span></div>
+              <div class="hint">Equity Funds avg: 12–15% | Debt Funds avg: 6–8%</div>
+            </div>
+
+            <div class="form-group">
+              <label for="years">Investment Period (Years)</label>
+              <div class="input-group">
+                <input class="form-control" type="number" id="years" value="10" min="1" max="40" oninput="syncSlider('years','ySlider');calc()">
+                <span class="input-suffix">Yrs</span>
+              </div>
+              <input type="range" class="range-slider" id="ySlider" min="1" max="40" step="1" value="10" oninput="syncInput('ySlider','years');calc()">
+              <div class="slider-labels"><span>1 yr</span><span>40 yrs</span></div>
+            </div>
+
+            <!-- Quick Presets -->
+            <div style="margin-bottom:20px;">
+              <div style="font-size:0.82rem;font-weight:600;margin-bottom:8px;color:var(--text-secondary);">⚡ Quick Presets</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="setPreset(1000,12,5)">₹1K × 5yr</button>
+                <button class="btn btn-outline btn-sm" onclick="setPreset(5000,12,10)">₹5K × 10yr</button>
+                <button class="btn btn-outline btn-sm" onclick="setPreset(10000,15,20)">₹10K × 20yr</button>
+                <button class="btn btn-outline btn-sm" onclick="setPreset(25000,12,30)">₹25K × 30yr</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="calc()">⚡ Calculate Returns</button>
+          </div>
+
+          <!-- Results -->
+          <div>
+            <div class="result-box">
+              <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px;">Total Value at Maturity</div>
+              <div class="result-value" id="totalValue">₹11,61,695</div>
+            </div>
+
+            <div class="result-grid" style="margin-top:16px;">
+              <div class="result-item">
+                <div class="val" id="invested">₹6,00,000</div>
+                <div class="lbl">Invested</div>
+              </div>
+              <div class="result-item">
+                <div class="val" id="returns">₹5,61,695</div>
+                <div class="lbl">Est. Returns</div>
+              </div>
+              <div class="result-item">
+                <div class="val" id="returnsPct">94%</div>
+                <div class="lbl">Return %</div>
+              </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <h4 style="font-size:0.85rem;margin:20px 0 0;color:var(--text-secondary);">📊 Year-wise Growth</h4>
+            <div class="bar-chart" id="barChart"></div>
+            <div class="chart-legend">
+              <div class="leg-item"><div class="leg-dot" style="background:#4F46E5;"></div>Invested</div>
+              <div class="leg-item"><div class="leg-dot" style="background:#06B6D4;"></div>Returns</div>
+            </div>
+
+            <!-- Wealth Multiplier -->
+            <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;" class="grid-2">
+              <div class="comparison-card">
+                <h4>📦 Lump Sum Alt.</h4>
+                <div class="val" id="lumpAlt">₹—</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Same total invested</div>
+              </div>
+              <div class="comparison-card">
+                <h4>🏆 SIP Advantage</h4>
+                <div class="val" id="sipAdv" style="color:var(--success);">+₹—</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Over FD (6% p.a.)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ HIGH-VALUE AD: Below Result (Best CTR position) -->
+    <div class="ad-zone ad-result-zone" style="margin:24px 0;text-align:center;">
+      Advertisement — Google AdSense (Below Result · Highest CTR Zone)
+    </div>
+
+    <div class="card" style="margin-top:32px;">
+      <h2 style="font-size:1.1rem;margin-bottom:12px;">📖 What is SIP?</h2>
+      <div class="article-content">
+        <p>SIP (Systematic Investment Plan) is a method of investing a fixed amount in a mutual fund at regular intervals (typically monthly). It allows investors to benefit from rupee cost averaging and the power of compounding.</p>
+        <h3>SIP Formula</h3>
+        <p>Total Value = P × [(1 + r)^n – 1] / r × (1 + r), where P = monthly investment, r = monthly return rate, n = number of months.</p>
+        <h3>Benefits of SIP</h3>
+        <ul>
+          <li>Start with as low as ₹100 per month</li>
+          <li>Benefit from rupee cost averaging</li>
+          <li>Power of compounding grows wealth exponentially</li>
+          <li>Flexible — can pause, increase, or stop anytime</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer" style="padding:24px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <a href="../index.html" class="logo" style="color:white;"><div class="logo-icon">🛠️</div>CalcVerse<span style="color:var(--accent-light)">360</span></a>
+    <div style="display:flex;gap:24px;">
+      <a href="../about.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">About</a>
+      <a href="../contact.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Contact</a>
+      <a href="../privacy-policy.html" style="color:rgba(255,255,255,0.6);font-size:0.875rem;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () =>
+    document.getElementById('navLinks').classList.toggle('open'));
+  window.addEventListener('scroll', () =>
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300));
+
+  function syncSlider(iId, sId) { document.getElementById(sId).value = document.getElementById(iId).value; }
+  function syncInput(sId, iId) { document.getElementById(iId).value = document.getElementById(sId).value; }
+
+  function setPreset(m, r, y) {
+    document.getElementById('monthly').value = m;
+    document.getElementById('rate').value = r;
+    document.getElementById('years').value = y;
+    ['monthly','rate','years'].forEach(id => {
+      const map = {monthly:'mSlider',rate:'rSlider',years:'ySlider'};
+      document.getElementById(map[id]).value = document.getElementById(id).value;
+    });
+    calc();
+  }
+
+  function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function calc() {
+    const P = parseFloat(document.getElementById('monthly').value) || 0;
+    const R = parseFloat(document.getElementById('rate').value) / 100 / 12 || 0;
+    const Y = parseInt(document.getElementById('years').value) || 0;
+    const N = Y * 12;
+
+    const FV = P * ((Math.pow(1+R, N) - 1) / R) * (1 + R);
+    const invested = P * N;
+    const returns = FV - invested;
+    const pct = Math.round(returns / invested * 100);
+
+    document.getElementById('totalValue').textContent = fmt(FV);
+    document.getElementById('invested').textContent = fmt(invested);
+    document.getElementById('returns').textContent = fmt(returns);
+    document.getElementById('returnsPct').textContent = pct + '%';
+
+    // Lump sum vs FD comparison
+    const fdFV = invested * Math.pow(1 + 0.06/12, N);
+    document.getElementById('lumpAlt').textContent = fmt(fdFV);
+    document.getElementById('sipAdv').textContent = '+' + fmt(FV - fdFV);
+
+    buildBarChart(P, R, Y);
+  }
+
+  function buildBarChart(P, R, Y) {
+    const chart = document.getElementById('barChart');
+    chart.innerHTML = '';
+    const allValues = [];
+
+    for (let y = 1; y <= Y; y++) {
+      const N = y * 12;
+      const FV = P * ((Math.pow(1+R, N) - 1) / R) * (1 + R);
+      const inv = P * N;
+      allValues.push({ y, inv, ret: FV - inv, total: FV });
+    }
+
+    const maxVal = Math.max(...allValues.map(v => v.total));
+    const maxBars = Math.min(Y, 10);
+    const step = Math.ceil(Y / maxBars);
+    const filtered = allValues.filter((v,i) => (i+1) % step === 0 || v.y === Y);
+
+    filtered.forEach(v => {
+      const invH = Math.round((v.inv / maxVal) * 150);
+      const retH = Math.round((v.ret / maxVal) * 150);
+      const grp = document.createElement('div');
+      grp.className = 'bar-group';
+      grp.innerHTML = `
+        <div class="bar-stack" style="height:${invH+retH}px">
+          <div class="bar-returns" style="flex:${v.ret}"></div>
+          <div class="bar-invested" style="flex:${v.inv}"></div>
+        </div>
+        <span class="bar-year">Y${v.y}</span>
+      `;
+      chart.appendChild(grp);
+    });
+  }
+
+  calc();
+</script>
+
+<!-- Mobile Bottom Tool Bar -->
+<nav class="mobile-tool-bar" aria-label="Quick tool navigation">
+  <a href="emi-calculator.html"><span class="icon">🏦</span>EMI</a>
+  <a href="gst-calculator.html"><span class="icon">📊</span>GST</a>
+  <a href="sip-calculator.html" class="active"><span class="icon">📈</span>SIP</a>
+  <a href="age-calculator.html"><span class="icon">🎂</span>Age</a>
+  <a href="bmi-calculator.html"><span class="icon">⚖️</span>BMI</a>
+  <a href="word-counter.html"><span class="icon">📝</span>Words</a>
+</nav>
+</body>
+</html>
+</html>

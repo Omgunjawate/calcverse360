@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcVerse 360 — Free Online Calculators & Tools</title>
+  <meta name="description" content="Free online calculators and tools for Indians — EMI calculator, GST calculator, SIP calculator, age calculator, BMI calculator, word counter and more. Fast, accurate, no signup required." />
+  <meta name="keywords" content="EMI calculator, GST calculator, SIP calculator, age calculator, BMI calculator, word counter, online tools India" />
+  <meta property="og:title" content="CalcVerse 360 — Free Online Calculators & Tools" />
+  <meta property="og:description" content="Free calculators and tools for everyday Indian needs. No signup, no ads pop-ups, just results." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://calcverse360.in/" />
+  <link rel="stylesheet" href="index.css" />
+  <!-- ▼ STEP 1: Uncomment & add your Publisher ID after AdSense approval ▼ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <style>
+    /* Homepage-specific styles */
+    .features-list { display: flex; flex-direction: column; gap: 16px; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 20px;
+      transition: var(--transition);
+    }
+    .feature-item:hover { border-color: rgba(79,70,229,0.3); box-shadow: var(--shadow-md); }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #EEF2FF, #C7D2FE);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .feature-text h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .feature-text p  { font-size: 0.85rem; color: var(--text-muted); }
+
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      padding: 80px 24px; text-align: center; color: white;
+    }
+    .cta-section h2 { color: white; margin-bottom: 12px; }
+    .cta-section p  { color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; }
+
+    .popular-tag {
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      background: var(--accent); color: white;
+      font-size: 0.7rem; font-weight: 700; padding: 4px 10px;
+      border-radius: var(--radius-full); letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .tool-card-wrap { position: relative; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🛠️</div>
+      CalcVerse<span style="color:var(--accent)">360</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="#tools" class="nav-cta">Use Tools →</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🇮🇳 Made for India &nbsp;|&nbsp; 100% Free &nbsp;|&nbsp; No Signup</div>
+    <h1>Smart Tools for<br/>Every Indian Need</h1>
+    <p>Free online calculators and utilities — EMI, GST, SIP, Age, BMI and more. Fast, accurate, and available in English & Hindi.</p>
+
+    <div class="search-bar">
+      <input type="text" id="heroSearch" placeholder="Search tools… e.g. EMI calculator" autocomplete="off" />
+      <button class="search-btn" onclick="doSearch()">🔍 Search</button>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+      <span style="font-size:0.8rem;color:var(--text-muted);">Popular:</span>
+      <a href="tools/emi-calculator.html" style="font-size:0.82rem;color:var(--primary);font-weight:600;text-decoration:underline;">EMI Calculator</a>
+      <a href="tools/gst-calculator.html" style="font-size:0.82rem;color:var(--primary);font-weight:600;text-decoration:underline;">GST Calculator</a>
+      <a href="tools/sip-calculator.html" style="font-size:0.82rem;color:var(--primary);font-weight:600;text-decoration:underline;">SIP Calculator</a>
+      <a href="tools/age-calculator.html" style="font-size:0.82rem;color:var(--primary);font-weight:600;text-decoration:underline;">Age Calculator</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AD BANNER ═══ -->
+<div style="max-width:900px;margin:20px auto;padding:0 24px;">
+  <div class="ad-zone ad-banner">Advertisement — Google AdSense Banner (728×90)</div>
+</div>
+
+<!-- ═══ TOOLS GRID ═══ -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">🛠️ Our Tools</div>
+      <h2>Everything You Need, In One Place</h2>
+      <p>Powerful calculators and utilities designed for Indians. Available in English & Hindi.</p>
+    </div>
+
+    <div class="grid-3" id="toolsGrid">
+
+      <div class="tool-card-wrap">
+        <span class="popular-tag">⭐ Most Used</span>
+        <a href="tools/emi-calculator.html" class="card tool-card">
+          <div class="tool-icon icon-indigo">🏦</div>
+          <h3>EMI Calculator</h3>
+          <p>Calculate your monthly loan EMI for home, car, or personal loans instantly.</p>
+          <span class="tag">Finance</span>
+        </a>
+      </div>
+
+      <div class="tool-card-wrap">
+        <a href="tools/gst-calculator.html" class="card tool-card">
+          <div class="tool-icon icon-green">📊</div>
+          <h3>GST Calculator</h3>
+          <p>Quickly calculate GST inclusive or exclusive amounts. Supports all GST slabs.</p>
+          <span class="tag">Finance</span>
+        </a>
+      </div>
+
+      <div class="tool-card-wrap">
+        <a href="tools/sip-calculator.html" class="card tool-card">
+          <div class="tool-icon icon-cyan">📈</div>
+          <h3>SIP Calculator</h3>
+          <p>Plan your mutual fund SIP investments and estimate future returns.</p>
+          <span class="tag">Investment</span>
+        </a>
+      </div>
+
+      <div class="tool-card-wrap">
+        <a href="tools/age-calculator.html" class="card tool-card">
+          <div class="tool-icon icon-orange">🎂</div>
+          <h3>Age Calculator</h3>
+          <p>Find your exact age in years, months, and days. Also shows next birthday!</p>
+          <span class="tag">Utility</span>
+        </a>
+      </div>
+
+      <div class="tool-card-wrap">
+        <a href="tools/bmi-calculator.html" class="card tool-card">
+          <div class="tool-icon icon-purple">⚖️</div>
+          <h3>BMI Calculator</h3>
+          <p>Calculate your Body Mass Index and find out your ideal healthy weight range.</p>
+          <span class="tag">Health</span>
+        </a>
+      </div>
+
+      <div class="tool-card-wrap">
+        <a href="tools/word-counter.html" class="card tool-card">
+          <div class="tool-icon icon-pink">📝</div>
+          <h3>Word Counter</h3>
+          <p>Count words, characters, sentences, and estimate reading time instantly.</p>
+          <span class="tag">Writing</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AD SQUARE (In-content) ═══ -->
+<div style="display:flex;justify-content:center;padding:0 0 40px;">
+  <div class="ad-zone ad-square">Advertisement — Google AdSense (300×250)</div>
+</div>
+
+<!-- ═══ WHY US ═══ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:60px;">
+
+      <div>
+        <div class="eyebrow">✅ Why CalcVerse 360?</div>
+        <h2 style="margin:12px 0 20px;">Tools Built for the Indian User</h2>
+        <p style="margin-bottom:28px;">We understand that Indians need tools that are fast, reliable, and work on any device — with results that matter in the Indian context.</p>
+
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-text">
+              <h4>Instant Results</h4>
+              <p>All calculations happen in real time — no waiting, no loading.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <div class="feature-text">
+              <h4>Mobile First Design</h4>
+              <p>Works perfectly on any smartphone, tablet, or desktop.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-text">
+              <h4>100% Private</h4>
+              <p>Your data never leaves your browser. No accounts, no tracking.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🌐</div>
+            <div class="feature-text">
+              <h4>Bilingual</h4>
+              <p>Available in both English and Hindi for wider accessibility.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#EEF2FF,#E0F7FA);border-radius:var(--radius-xl);padding:40px;text-align:center;">
+        <div style="font-size:80px;margin-bottom:16px;">🇮🇳</div>
+        <h3 style="margin-bottom:8px;">Designed for Bharat</h3>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">From EMI to GST, our tools are built around India's financial system and everyday needs.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;">
+          <div style="background:white;border-radius:var(--radius-md);padding:16px;">
+            <div style="font-size:24px;font-weight:800;color:var(--primary);">₹</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Indian Currency</div>
+          </div>
+          <div style="background:white;border-radius:var(--radius-md);padding:16px;">
+            <div style="font-size:24px;font-weight:800;color:var(--success);">%</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">GST Slabs</div>
+          </div>
+          <div style="background:white;border-radius:var(--radius-md);padding:16px;">
+            <div style="font-size:24px;font-weight:800;color:var(--accent);">🏦</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Bank Rates</div>
+          </div>
+          <div style="background:white;border-radius:var(--radius-md);padding:16px;">
+            <div style="font-size:24px;font-weight:800;color:var(--warning);">📅</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Indian Calendar</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BLOG PREVIEW ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">📝 Learn & Grow</div>
+      <h2>Latest from Our Blog</h2>
+      <p>Read expert guides on finance, investment, and everyday calculations.</p>
+    </div>
+
+    <div class="grid-3">
+
+      <a href="blog/emi-guide.html" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+        <div class="blog-card-img">🏦</div>
+        <div class="blog-card-body">
+          <div class="blog-cat">Finance</div>
+          <h3>How to Calculate EMI on a Home Loan in India</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Understand the EMI formula, compare bank offers, and plan your loan repayment smartly.</p>
+          <div class="blog-meta">
+            <span>📅 Aug 2026</span>
+            <span>⏱️ 5 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="blog/gst-guide.html" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+        <div class="blog-card-img">📊</div>
+        <div class="blog-card-body">
+          <div class="blog-cat">Tax</div>
+          <h3>GST Guide for Small Businesses in India 2026</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Everything you need to know about GST registration, filing, and tax slabs explained simply.</p>
+          <div class="blog-meta">
+            <span>📅 Aug 2026</span>
+            <span>⏱️ 7 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="blog/sip-guide.html" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+        <div class="blog-card-img">📈</div>
+        <div class="blog-card-body">
+          <div class="blog-cat">Investment</div>
+          <h3>How to Start SIP Investment in 2026 — Beginner Guide</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);">A step-by-step guide to starting your first SIP in India, choosing funds, and growing wealth.</p>
+          <div class="blog-meta">
+            <span>📅 Aug 2026</span>
+            <span>⏱️ 6 min read</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div style="text-align:center;margin-top:40px;">
+      <a href="blog/index.html" class="btn btn-outline">View All Articles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div style="max-width:600px;margin:0 auto;">
+    <h2>Ready to Simplify Your Calculations?</h2>
+    <p>All tools are free, fast, and require no signup. Start using them now!</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="#tools" class="btn btn-lg" style="background:white;color:var(--primary);">🛠️ Explore Tools</a>
+      <a href="blog/index.html" class="btn btn-lg btn-outline" style="border-color:rgba(255,255,255,0.5);color:white;">📝 Read Blog</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:12px;">
+        <div class="logo-icon">🛠️</div>
+        CalcVerse<span style="color:var(--accent-light)">360</span>
+      </div>
+      <p>Free online calculators and tools for everyday Indian needs. Fast, accurate, and available in English & Hindi.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <a href="tools/emi-calculator.html">EMI Calculator</a>
+      <a href="tools/gst-calculator.html">GST Calculator</a>
+      <a href="tools/sip-calculator.html">SIP Calculator</a>
+      <a href="tools/age-calculator.html">Age Calculator</a>
+      <a href="tools/bmi-calculator.html">BMI Calculator</a>
+      <a href="tools/word-counter.html">Word Counter</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <a href="blog/emi-guide.html">EMI Guide</a>
+      <a href="blog/gst-guide.html">GST Guide</a>
+      <a href="blog/sip-guide.html">SIP Guide</a>
+      <a href="blog/index.html">All Articles</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 CalcVerse 360. All rights reserved.</span>
+    <span>Made with ❤️ for Bharat 🇮🇳</span>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Hamburger Menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  // Scroll to Top
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+  });
+
+  // Hero Search
+  function doSearch() {
+    const q = document.getElementById('heroSearch').value.toLowerCase().trim();
+    const map = {
+      'emi': 'tools/emi-calculator.html',
+      'loan': 'tools/emi-calculator.html',
+      'gst': 'tools/gst-calculator.html',
+      'tax': 'tools/gst-calculator.html',
+      'sip': 'tools/sip-calculator.html',
+      'investment': 'tools/sip-calculator.html',
+      'mutual fund': 'tools/sip-calculator.html',
+      'age': 'tools/age-calculator.html',
+      'birthday': 'tools/age-calculator.html',
+      'bmi': 'tools/bmi-calculator.html',
+      'weight': 'tools/bmi-calculator.html',
+      'word': 'tools/word-counter.html',
+      'character': 'tools/word-counter.html',
+    };
+    for (const key in map) {
+      if (q.includes(key)) { window.location.href = map[key]; return; }
+    }
+    document.getElementById('toolsGrid').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.getElementById('heroSearch').addEventListener('keypress', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity=1; e.target.style.transform='translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .blog-card, .feature-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
